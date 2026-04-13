@@ -1,0 +1,72 @@
+# Stockpile Report Generator — Deployment Guide
+
+## What you need
+- A free Vercel account (vercel.com)
+- A free GitHub account (github.com)
+- Your Anthropic API key (from console.anthropic.com)
+
+---
+
+## Step 1 — Get your Anthropic API key
+
+1. Go to https://console.anthropic.com
+2. Click **API Keys** in the left menu
+3. Click **Create Key**, name it "Stockpile Report"
+4. Copy the key (starts with `sk-ant-...`) — save it somewhere safe
+
+---
+
+## Step 2 — Upload to GitHub
+
+1. Go to https://github.com and sign in (or create a free account)
+2. Click the **+** button → **New repository**
+3. Name it `stockpile-report`, set it to **Private**, click **Create repository**
+4. On your computer, open the folder containing these files
+5. Follow the "push an existing repository" instructions GitHub shows you, OR:
+   - Download GitHub Desktop from https://desktop.github.com
+   - Open GitHub Desktop → File → Add Local Repository → select this folder
+   - Click **Publish repository** → make sure Private is checked → Publish
+
+---
+
+## Step 3 — Deploy on Vercel
+
+1. Go to https://vercel.com and sign in with your GitHub account
+2. Click **Add New → Project**
+3. Find your `stockpile-report` repository and click **Import**
+4. Leave all settings as default — click **Deploy**
+5. Wait ~1 minute for the first deploy to finish
+
+---
+
+## Step 4 — Add your API key
+
+1. In Vercel, go to your project → **Settings** → **Environment Variables**
+2. Click **Add**:
+   - Name: `ANTHROPIC_API_KEY`
+   - Value: paste your `sk-ant-...` key
+   - Environment: check all three (Production, Preview, Development)
+3. Click **Save**
+4. Go to **Deployments** → click the three dots on the latest deploy → **Redeploy**
+
+---
+
+## Step 5 — Use it
+
+1. Vercel gives you a URL like `https://stockpile-report-abc123.vercel.app`
+2. Bookmark it — this is your permanent link
+3. Share it with your team — anyone with the link can use it
+4. Every morning: open the link, upload your screenshot, download PNG/PDF
+
+---
+
+## Updating the app
+
+If you ever want to change the app, just edit the files and push to GitHub — Vercel redeploys automatically within 30 seconds.
+
+---
+
+## Cost
+
+- Vercel: **Free** (hobby plan is more than enough)
+- Anthropic API: approximately **$0.01–0.02 per report** generated
